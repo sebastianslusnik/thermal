@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelia Thermal Wellness & Medical Retreat</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6fbf9;
+  --surface:#ffffff;
+  --ink:#1b2b2b;
+  --muted:#5a7771;
+  --brand:#79c4b8;
+  --brand-deep:#3e9e90;
+  --accent:#b6e3db;
+  --line:#e7f1ee;
+  --shadow:0 10px 30px rgba(16,61,55,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.container{width:min(1200px,92vw);margin:auto}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.2rem;border-radius:999px;border:1px solid transparent;transition:.25s ease;cursor:pointer}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-deep);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border-color:var(--accent);color:var(--brand-deep)}
+.btn.ghost:hover{background:#e9f7f3}
+.section{padding:80px 0}
+.badge{display:inline-block;background:var(--accent);color:var(--brand-deep);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.grid{display:grid;gap:28px}
+.shadow-soft{box-shadow:var(--shadow)}
+.header-wrap{position:sticky;top:0;background:rgba(255,255,255,.7);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);z-index:50}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{color:var(--muted);font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.hero{position:relative;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:0 0 14px}
+.hero p{font-size:1.08rem;color:var(--muted);margin:0 0 24px}
+.hero-media{position:relative;border-radius:24px;overflow:hidden}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.15))}
+.hero-stats{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap}
+.stat{background:#ffffffd8;border:1px solid var(--line);backdrop-filter:blur(6px);padding:14px 16px;border-radius:14px;min-width:140px}
+.stat b{display:block;font-size:1.3rem}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.section-title h2{font-family:"Playfair Display",serif;font-size:2rem;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kpi{padding:20px;border-radius:16px;border:1px solid var(--line);background:#fff}
+.kpi b{display:block;font-size:1.6rem}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.list{display:grid;gap:14px}
+.list li{list-style:none;display:flex;gap:12px;align-items:flex-start}
+.list .dot{width:10px;height:10px;border-radius:50%;background:var(--brand);margin-top:8px;flex:0 0 10px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:.6rem 1rem;border-radius:999px;border:1px solid var(--line);cursor:pointer;color:var(--muted)}
+.tab.active{background:var(--brand);color:#fff;border-color:transparent}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service{display:flex;gap:14px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.service i{width:44px;height:44px;border-radius:12px;background:var(--accent);display:grid;place-items:center;color:var(--brand-deep);font-weight:700}
+.package{display:flex;flex-direction:column}
+.package img{height:220px;object-fit:cover}
+.package .body{padding:18px}
+.package .price{font-weight:700;color:var(--brand-deep)}
+.room{display:flex;flex-direction:column}
+.room img{height:240px;object-fit:cover}
+.room .body{padding:18px}
+.amenities{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.amenity{font-size:.9rem;background:#f0fbf8;border:1px dashed var(--accent);color:var(--brand-deep);padding:.3rem .6rem;border-radius:999px}
+.spa-highlight{background:linear-gradient(160deg,#e9f7f3,transparent)}
+.timeline{position:relative;padding-left:18px}
+.timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--accent)}
+.tl-item{position:relative;margin-bottom:16px;padding-left:14px}
+.tl-item::before{content:"";position:absolute;left:-2px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.doctors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.doc{display:flex;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.doc img{width:76px;height:76px;border-radius:14px;object-fit:cover}
+.testimonials{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+.quote{padding:22px;border-radius:16px;border:1px solid var(--line);background:#fff}
+.cta{background:linear-gradient(180deg,#eaf8f4,#fff)}
+.footer{padding:50px 0;background:#f3fbf8;border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.input, select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.input:focus, select:focus{outline:none;border-color:var(--brand)}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.form-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.form-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.gallery img{border-radius:16px;height:100%;object-fit:cover}
+.marquee{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.marquee-inner{display:inline-block;padding:10px 0;animation:marq 22s linear infinite;color:var(--muted)}
+.marquee-inner span{margin:0 24px}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.badge-group{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:1024px){
+  .hero-inner,.split,.testimonials,.hero-inner{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .doctors,.grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  nav .nav-links{display:none}
+  .kpis,.doctors,.grid-3,.form-grid,.form-grid-3,.footer-grid,.gallery{grid-template-columns:1fr}
+  .section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="header-wrap">
+  <div class="container">
+    <nav>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:38px;height:38px;border-radius:12px;background:var(--brand);display:grid;place-items:center;color:#fff;font-weight:800;font-family:'Playfair Display',serif">A</div>
+        <div>
+          <b style="font-family:'Playfair Display',serif;font-size:1.2rem">Aurelia Thermal</b>
+          <div style="font-size:.85rem;color:var(--muted);margin-top:-2px">Wellness • Hotel • Medical</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#wellness">Wellness</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#medical">Medical</a>
+        <a href="#packages">Packages</a>
+        <a href="#dining">Dining</a>
+        <a href="#spa">Spa</a>
+        <a href="#contact" class="btn primary">Book now</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero section">
+  <div class="container hero-inner">
+    <div>
+      <span class="badge">Natural thermal springs since 1896</span>
+      <h1>Reset body and mind at our thermal wellness and medical retreat by the lakeside</h1>
+      <p>Breathe deeper among cypress and mineral mist. Integrative medicine meets soothing waters, fine hospitality, and nourishing cuisine for a stay that restores you gently and completely.</p>
+      <div class="form-actions">
+        <a href="#contact" class="btn primary">Check availability</a>
+        <a href="#virtual" class="btn ghost">Take a virtual tour</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <b>38°C</b>
+          Mineral spring pools
+        </div>
+        <div class="stat">
+          <b>24/7</b>
+          On-call medical team
+        </div>
+        <div class="stat">
+          <b>96%</b>
+          Guest satisfaction
+        </div>
+      </div>
+    </div>
+    <div class="hero-media shadow-soft">
+      <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1600&auto=format&fit=crop" alt="Thermal outdoor pool among greenery">
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-inner">
+    <span>Thermal Hydrotherapy</span>
+    <span>Integrative Medical Center</span>
+    <span>Five-Star Suites</span>
+    <span>Nutrition-forward Dining</span>
+    <span>Ayurvedic & TCM</span>
+    <span>Forest Bathing</span>
+    <span>Clinical Diagnostics</span>
+    <span>Gentle Movement</span>
+    <span>Personal Health Coaching</span>
+    <span>Mindfulness & Sleep Labs</span>
+  </div>
+</div>
+
+<section id="wellness" class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Wellness journeys tailored to you</h2>
+      <div class="badge-group">
+        <span class="badge">Hydrotherapy</span>
+        <span class="badge">Detox & Recovery</span>
+        <span class="badge">Sleep & Stress</span>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card spa-highlight" style="padding:22px">
+        <div class="tabs">
+          <div class="tab active">Thermal circuit</div>
+          <div class="tab">Mind & movement</div>
+          <div class="tab">Nutrition</div>
+          <div class="tab">Diagnostics</div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px">
+          <div class="service">
+            <i>H</i>
+            <div>
+              <b>Mineral pool immersion</b>
+              <div style="color:var(--muted)">Geothermal waters rich in magnesium, calcium, and silica soothe the nervous system.</div>
+            </div>
+          </div>
+          <div class="service">
+            <i>S</i>
+            <div>
+              <b>Sauna & cold plunge</b>
+              <div style="color:var(--muted)">Nordic contrast therapy to invigorate circulation and resilience.</div>
+            </div>
+          </div>
+          <div class="service">
+            <i>A</i>
+            <div>
+              <b>Aromatherapy steam</b>
+              <div style="color:var(--muted)">Eucalyptus and pine vapors clear the breath and quiet the mind.</div>
+            </div>
+          </div>
+          <div class="service">
+            <i>F</i>
+            <div>
+              <b>Forest bathing</b>
+              <div style="color:var(--muted)">Guided walks that reconnect you with the rhythm of nature.</div>
+            </div>
+          </div>
+        </div>
+        <div class="kpis" style="margin-top:16px">
+          <div class="kpi"><b>3</b> thermal pools</div>
+          <div class="kpi"><b>6</b> treatment rooms</div>
+          <div class="kpi"><b>2</b> saunas + ice lounge</div>
+          <div class="kpi"><b>1</b> lakeside pier</div>
+        </div>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1400&auto=format&fit=crop" alt="Calm spa interior with warm light">
+        <div style="padding:18px">
+          <b style="font-family:'Playfair Display',serif;font-size:1.3rem">Daily rituals</b>
+          <ul class="list">
+            <li><span class="dot"></span><span>Sunrise breathwork on the pier</span></li>
+            <li><span class="dot"></span><span>Water therapy with a specialist</span></li>
+            <li><span class="dot"></span><span>Herbal infusions at the Tea Conservatory</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packages" class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Curated retreat packages</h2>
+      <a href="#contact" class="btn ghost">Request personal plan</a>
+    </div>
+    <div class="grid-3">
+      <div class="card package">
+        <img src="https://images.unsplash.com/photo-1540420828642-fca2c5c18bc1?q=80&w=1400&auto=format&fit=crop" alt="Relaxation retreat">
+        <div class="body">
+          <b>Restore & Renew • 3 nights</b>
+          <div style="color:var(--muted);margin:6px 0">Gentle reset with hydrotherapy, bodywork, and sleep ritual.</div>
+          <div class="amenities">
+            <span class="amenity">2 Spa treatments/day</span>
+            <span class="amenity">Daily yoga</span>
+            <span class="amenity">Sleep consult</span>
+          </div>
+          <div class="price" style="margin-top:10px">From €780 pp</div>
+        </div>
+      </div>
+      <div class="card package">
+        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1400&auto=format&fit=crop" alt="Detox program">
+        <div class="body">
+          <b>Detox & Metabolic • 6 nights</b>
+          <div style="color:var(--muted);margin:6px 0">Guided cleanse, diagnostics, and targeted nutrition.</div>
+          <div class="amenities">
+            <span class="amenity">Lab panel</span>
+            <span class="amenity">Dietitian plan</span>
+            <span class="amenity">Lymphatic therapy</span>
+          </div>
+          <div class="price" style="margin-top:10px">From €1,980 pp</div>
+        </div>
+      </div>
+      <div class="card package">
+        <img src="https://images.unsplash.com/photo-1512203492609-8f9fef3604b7?q=80&w=1400&auto=format&fit=crop" alt="Stress recovery">
+        <div class="body">
+          <b>Stress & Sleep Recovery • 4 nights</b>
+          <div style="color:var(--muted);margin:6px 0">Nervous system calm with mindfulness and sleep lab insights.</div>
+          <div class="amenities">
+            <span class="amenity">HRV coaching</span>
+            <span class="amenity">Sound bath</span>
+            <span class="amenity">Evening ritual kit</span>
+          </div>
+          <div class="price" style="margin-top:10px">From €1,260 pp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rooms" class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Suites designed for serene sleep</h2>
+      <div class="badge-group">
+        <span class="badge">Lakeside views</span>
+        <span class="badge">Air-purified</span>
+        <span class="badge">Organic linens</span>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card room">
+        <img src="https://images.unsplash.com/photo-1505692794403-34d4982f88aa?q=80&w=1400&auto=format&fit=crop" alt="Lake view suite">
+        <div class="body">
+          <b>Lake View Suite</b>
+          <div style="color:var(--muted)">Private balcony, soaking tub, circadian lighting.</div>
+          <div class="amenities">
+            <span class="amenity">King bed</span>
+            <span class="amenity">Tea bar</span>
+            <span class="amenity">Aroma diffuser</span>
+          </div>
+        </div>
+      </div>
+      <div class="card room">
+        <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=1400&auto=format&fit=crop" alt="Garden junior suite">
+        <div class="body">
+          <b>Garden Junior</b>
+          <div style="color:var(--muted)">Warm textures and terrace among cypress.</div>
+          <div class="amenities">
+            <span class="amenity">Queen bed</span>
+            <span class="amenity">Rain shower</span>
+            <span class="amenity">Yoga set</span>
+          </div>
+        </div>
+      </div>
+      <div class="card room">
+        <img src="https://images.unsplash.com/photo-1496412705862-e0088f16f791?q=80&w=1400&auto=format&fit=crop" alt="Residence suite">
+        <div class="body">
+          <b>Residence Spa Suite</b>
+          <div style="color:var(--muted)">In-room sauna, large living area, chef’s pantry.</div>
+          <div class="amenities">
+            <span class="amenity">King + sofa</span>
+            <span class="amenity">Infrared sauna</span>
+            <span class="amenity">Butler service</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="medical" class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Integrative medical center</h2>
+      <a href="#contact" class="btn ghost">Schedule consultation</a>
+    </div>
+    <div class="split">
+      <div class="card" style="padding:20px">
+        <div class="timeline">
+          <div class="tl-item">
+            <b>Precision diagnostics</b>
+            <div style="color:var(--muted)">Bloodwork, micronutrient scan, HRV, body composition, sleep analysis.</div>
+          </div>
+          <div class="tl-item">
+            <b>Clinician-led programs</b>
+            <div style="color:var(--muted)">Lifestyle medicine under physicians with specialties in endocrinology and rehabilitation.</div>
+          </div>
+          <div class="tl-item">
+            <b>East meets West therapies</b>
+            <div style="color:var(--muted)">Acupuncture, Ayurveda, physiotherapy, and osteopathy.</div>
+          </div>
+          <div class="tl-item">
+            <b>Aftercare & telehealth</b>
+            <div style="color:var(--muted)">Post-stay coaching and remote check-ins to keep your gains.</div>
+          </div>
+        </div>
+        <div class="kpis" style="margin-top:12px">
+          <div class="kpi"><b>12</b> licensed practitioners</div>
+          <div class="kpi"><b>7</b> specialties</div>
+          <div class="kpi"><b>365</b> days on-call</div>
+          <div class="kpi"><b>1</b> unified plan</div>
+        </div>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1400&auto=format&fit=crop" alt="Medical consultation in calm room">
+        <div style="padding:18px">
+          <b style="font-family:'Playfair Display',serif;font-size:1.2rem">Meet our team</b>
+          <div class="doctors" style="margin-top:12px">
+            <div class="doc">
+              <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=400&auto=format&fit=crop" alt="Doctor">
+              <div>
+                <b>Dr. Mara Orell</b>
+                <div style="color:var(--muted);font-size:.95rem">Endocrinology</div>
+              </div>
+            </div>
+            <div class="doc">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=400&auto=format&fit=crop" alt="Doctor">
+              <div>
+                <b>Dr. Elias Kent</b>
+                <div style="color:var(--muted);font-size:.95rem">Rehabilitation</div>
+              </div>
+            </div>
+            <div class="doc">
+              <img src="https://images.unsplash.com/photo-1556157381-36f1b0b4d3c9?q=80&w=400&auto=format&fit=crop" alt="Doctor">
+              <div>
+                <b>Dr. Lin Tao</b>
+                <div style="color:var(--muted);font-size:.95rem">Integrative Medicine</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top:12px">
+            <a href="#contact" class="btn primary">Start intake</a>
+            <a href="#medical" class="btn ghost">View specialties</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dining" class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Nourishing, seasonal dining</h2>
+      <div class="badge-group">
+        <span class="badge">Organic</span>
+        <span class="badge">Low-glycemic</span>
+        <span class="badge">Plant-forward</span>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card" style="overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?q=80&w=1400&auto=format&fit=crop" alt="Seasonal cuisine">
+        <div style="padding:18px">
+          <b style="font-family:'Playfair Display',serif">Aurelia Table</b>
+          <div style="color:var(--muted)">A calm dining room by the gardens serving seasonal tasting menus shaped by your program goals.</div>
+        </div>
+      </div>
+      <div class="card" style="padding:18px">
+        <ul class="list">
+          <li><span class="dot"></span><span>Personalized macronutrient targets coordinated with your clinician</span></li>
+          <li><span class="dot"></span><span>Ferments, broths, and herbal tonics brewed daily</span></li>
+          <li><span class="dot"></span><span>Gluten-free and dairy-free options across all menus</span></li>
+        </ul>
+        <div class="kpis" style="margin-top:14px">
+          <div class="kpi"><b>90%</b> local sourcing</div>
+          <div class="kpi"><b>0%</b> refined sugars</div>
+          <div class="kpi"><b>100%</b> seasonal</div>
+          <div class="kpi"><b>24h</b> hydration station</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="spa" class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Spa therapies</h2>
+      <a href="#contact" class="btn ghost">View full menu</a>
+    </div>
+    <div class="grid-3">
+      <div class="service">
+        <i>W</i>
+        <div>
+          <b>Watsu water massage</b>
+          <div style="color:var(--muted)">Floating bodywork in warm mineral water.</div>
+        </div>
+      </div>
+      <div class="service">
+        <i>L</i>
+        <div>
+          <b>Lymphatic drainage</b>
+          <div style="color:var(--muted)">Manual therapy to support detox pathways.</div>
+        </div>
+      </div>
+      <div class="service">
+        <i>T</i>
+        <div>
+          <b>TCM acupuncture</b>
+          <div style="color:var(--muted)">Balance flow and calm stress responses.</div>
+        </div>
+      </div>
+      <div class="service">
+        <i>S</i>
+        <div>
+          <b>Sound therapy</b>
+          <div style="color:var(--muted)">Harmonic resonance for deep rest.</div>
+        </div>
+      </div>
+      <div class="service">
+        <i>O</i>
+        <div>
+          <b>Osteopathy</b>
+          <div style="color:var(--muted)">Gentle structural alignment and relief.</div>
+        </div>
+      </div>
+      <div class="service">
+        <i>R</i>
+        <div>
+          <b>Reflexology</b>
+          <div style="color:var(--muted)">Foot therapy to ease the whole body.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Calm moments, every corner</h2>
+      <div class="badge-group">
+        <span class="badge">Lakeside</span>
+        <span class="badge">Gardens</span>
+        <span class="badge">Tea conservatory</span>
+      </div>
+    </div>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1523419409543-8c1c8330e5b3?q=80&w=1200&auto=format&fit=crop" alt="Outdoor thermal pool at sunset">
+      <img src="https://images.unsplash.com/photo-1530454255516-0dca0ccb2fdf?q=80&w=800&auto=format&fit=crop" alt="Tea conservatory with plants">
+      <img src="https://images.unsplash.com/photo-1505575972945-280cf51d9ac9?q=80&w=800&auto=format&fit=crop" alt="Quiet reading lounge">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container testimonials">
+    <div class="card quote">
+      <b style="font-family:'Playfair Display',serif;font-size:1.2rem">“Three days felt like three weeks of rest.”</b>
+      <div style="color:var(--muted);margin-top:8px">The thermal circuit and the sleep team gave me the deepest nights I can remember. I left lighter, clearer, and genuinely restored.</div>
+      <div style="margin-top:10px">— Sofia M.</div>
+    </div>
+    <div class="card quote">
+      <b style="font-family:'Playfair Display',serif;font-size:1.2rem">“Medical insight without losing the magic.”</b>
+      <div style="color:var(--muted);margin-top:8px">Comprehensive labs and a kind team who translated data into simple rituals. The food was incredible.</div>
+      <div style="margin-top:10px">— Daniel R.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section cta">
+  <div class="container">
+    <div class="section-title">
+      <h2>Your restful stay awaits</h2>
+      <div class="badge-group">
+        <span class="badge">Flexible dates</span>
+        <span class="badge">No prepayment</span>
+        <span class="badge">Free cancellation</span>
+      </div>
+    </div>
+    <div class="card" style="padding:18px">
+      <form class="grid" style="gap:16px">
+        <div class="form-grid-3">
+          <div>
+            <label for="checkin" style="display:block;font-weight:600;margin-bottom:6px">Check-in</label>
+            <input class="input" type="date" id="checkin">
+          </div>
+          <div>
+            <label for="checkout" style="display:block;font-weight:600;margin-bottom:6px">Check-out</label>
+            <input class="input" type="date" id="checkout">
+          </div>
+          <div>
+            <label for="guests" style="display:block;font-weight:600;margin-bottom:6px">Guests</label>
+            <select id="guests" class="input">
+              <option>1 Adult</option>
+              <option>2 Adults</option>
+              <option>3 Adults</option>
+              <option>4 Adults</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="name" style="display:block;font-weight:600;margin-bottom:6px">Full name</label>
+            <input class="input" type="text" id="name" placeholder="Your name">
+          </div>
+          <div>
+            <label for="email" style="display:block;font-weight:600;margin-bottom:6px">Email</label>
+            <input class="input" type="email" id="email" placeholder="you@example.com">
+          </div>
+        </div>
+        <div>
+          <label for="program" style="display:block;font-weight:600;margin-bottom:6px">Program interest</label>
+          <select id="program" class="input">
+            <option>General Wellness</option>
+            <option>Detox & Metabolic</option>
+            <option>Stress & Sleep</option>
+            <option>Recovery & Rehab</option>
+            <option>Custom Medical Plan</option>
+          </select>
+        </div>
+        <div>
+          <label for="message" style="display:block;font-weight:600;margin-bottom:6px">Message</label>
+          <textarea id="message" class="input" rows="4" placeholder="Preferences, allergies, special requests"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Request availability</button>
+          <a href="tel:+1234567890" class="btn ghost">Call reservations</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <div style="width:36px;height:36px;border-radius:12px;background:var(--brand);display:grid;place-items:center;color:#fff;font-weight:800;font-family:'Playfair Display',serif">A</div>
+        <b style="font-family:'Playfair Display',serif">Aurelia Thermal</b>
+      </div>
+      <div style="color:var(--muted)">On the north lake shore, between cypress and mineral springs.</div>
+      <div style="margin-top:10px;color:var(--muted)">© Aurelia Retreat. All rights reserved.</div>
+    </div>
+    <div>
+      <b>Explore</b>
+      <div><a href="#wellness">Wellness</a></div>
+      <div><a href="#rooms">Rooms</a></div>
+      <div><a href="#packages">Packages</a></div>
+      <div><a href="#medical">Medical</a></div>
+    </div>
+    <div>
+      <b>Guest services</b>
+      <div><a href="#">Gift cards</a></div>
+      <div><a href="#">Membership</a></div>
+      <div><a href="#">Day spa access</a></div>
+      <div><a href="#">FAQ</a></div>
+    </div>
+    <div>
+      <b>Contact</b>
+      <div>Lake Road 12, Valnera</div>
+      <div>+1 234 567 890</div>
+      <div>hello@aureliathermal.com</div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <a class="btn ghost" href="#">Instagram</a>
+        <a class="btn ghost" href="#">Facebook</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
